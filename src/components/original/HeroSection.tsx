@@ -1,6 +1,8 @@
 import React from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useNewsletter } from '../../contexts/NewsletterContext';
+import { BookCover } from '../BookCover';
+import { BOOK_PREORDER_URL, BOOK_SUBTITLE } from '../../data/book';
 
 export const HeroSection = () => {
   const photoAnimation = useScrollAnimation();
@@ -32,19 +34,10 @@ export const HeroSection = () => {
                 photoAnimation.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
               }`}
             >
-              {/* Photo with optimized, smaller sizing */}
+              {/* Book cover at its true proportions, so no lettering is cropped */}
               <div className="h-full w-full relative flex items-center justify-center px-6 lg:px-8">
                 <div className="mx-auto lg:mx-0 w-56 sm:w-64 md:w-80 lg:w-full max-w-sm">
-                  <div className="aspect-[3/4] max-h-[70vh] sm:max-h-[75vh] md:max-h-[80vh] rounded-3xl overflow-hidden relative shadow-2xl hover:shadow-3xl transition-all duration-700">
-                    <img
-                      src="/3.JPG"
-                      alt="Jessie Li Professional Headshot"
-                      className="w-full h-full object-cover object-center md:object-top sm:scale-100 md:scale-105 hover:scale-100 transition-transform duration-700"
-                      style={{
-                        filter: 'contrast(1.05) brightness(1.02) saturate(1.08)',
-                      }}
-                    />
-                  </div>
+                  <BookCover className="w-full rounded-md shadow-2xl ring-1 ring-black/5" />
                 </div>
               </div>
             </div>
@@ -65,17 +58,20 @@ export const HeroSection = () => {
               </h1>
 
               {/* Subtitle - Minimalist with generous spacing */}
-              <p className="text-lg md:text-xl lg:text-2xl text-text-secondary font-corporate font-medium max-w-2xl leading-relaxed mb-12">
-                Engaging Feminine Power to Master Authentic Leadership
+              <p className="text-lg md:text-xl lg:text-2xl text-text-secondary font-corporate font-medium max-w-2xl leading-relaxed text-balance mb-12">
+                {BOOK_SUBTITLE}
               </p>
 
               {/* Clean CTA with proper spacing */}
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
-                  href="/book"
-                  className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-12 rounded-full text-lg md:text-xl font-corporate font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-400/50 shadow-xl shadow-primary-400/40 uppercase tracking-wider text-center"
+                  href={BOOK_PREORDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-5 px-10 sm:px-16 rounded-full text-xl md:text-2xl font-corporate font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-400/50 shadow-xl shadow-primary-400/40 uppercase tracking-wider text-center"
                 >
-                  Coming Soon
+                  Pre-order Now
+                  <span className="sr-only"> on Amazon (opens in a new tab)</span>
                 </a>
               </div>
             </div>

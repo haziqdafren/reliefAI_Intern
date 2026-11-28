@@ -1,5 +1,6 @@
 import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { BookCover } from '../components/BookCover';
 
 export const ValuesPage = () => {
   const heroAnimation = useScrollAnimation();
@@ -68,11 +69,7 @@ export const ValuesPage = () => {
 
               {/* Book Cover Image */}
               <div>
-                <img
-                  src="/cover-softcover.png"
-                  alt="Dancing With Wolves Cover"
-                  className="w-64 h-auto object-contain rounded-lg shadow-lg"
-                />
+                <BookCover className="w-64 rounded-lg shadow-lg" />
               </div>
             </div>
 

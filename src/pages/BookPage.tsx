@@ -2,6 +2,8 @@ import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { useNewsletter } from '../contexts/NewsletterContext';
 import { StripeCheckoutButton } from '../components/StripeCheckoutButton';
+import { BookCover } from '../components/BookCover';
+import { BOOK_PREORDER_URL, BOOK_SUBTITLE } from '../data/book';
 
 export const BookPage = () => {
   const heroAnimation = useScrollAnimation();
@@ -33,13 +35,19 @@ export const BookPage = () => {
             {/* Clean Book Cover Section (embedded real cover) */}
             <div className="text-center lg:text-left">
               <div className="relative inline-block">
-                <img src="/cover-softcover.png" alt="Dancing with Wolves Cover" className="w-80 h-[480px] object-cover rounded-2xl shadow-2xl border-4 border-white" />
+                <BookCover className="w-80 rounded-2xl shadow-2xl border-4 border-white" />
                 {/* Status Badge */}
                 <div className="mt-6 text-center">
-                  <div className="inline-flex items-center gap-2 bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-corporate font-medium">
-                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                    Coming Soon
-                  </div>
+                  <a
+                    href={BOOK_PREORDER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-corporate font-medium transition-colors duration-300 hover:bg-primary-600"
+                  >
+                    <span className="w-2 h-2 bg-white rounded-full animate-pulse" aria-hidden="true"></span>
+                    Pre-order Now
+                    <span className="sr-only"> on Amazon (opens in a new tab)</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -50,8 +58,8 @@ export const BookPage = () => {
                 <h1 className="font-heading text-6xl md:text-7xl font-medium text-text-primary mb-4 leading-tight tracking-tight">
                   Dancing With Wolves
                 </h1>
-                <p className="text-xl text-primary-500 font-corporate font-light mb-6 tracking-wide leading-relaxed">
-                  Engaging Feminine Power to Master Authentic Leadership
+                <p className="text-xl text-primary-500 font-corporate font-light mb-6 tracking-wide leading-relaxed text-balance">
+                  {BOOK_SUBTITLE}
                 </p>
               </div>
 
@@ -78,9 +86,15 @@ export const BookPage = () => {
 
               {/* CTA Buttons - consistent with site */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <button className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-8 rounded-full text-base font-corporate font-medium transition-all duration-300 hover:shadow-xl hover:-translate-y-1 shadow-lg shadow-primary-400/30">
-                  Coming Soon
-                </button>
+                <a
+                  href={BOOK_PREORDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-8 rounded-full text-base font-corporate font-medium text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 shadow-lg shadow-primary-400/30"
+                >
+                  Pre-order Now
+                  <span className="sr-only"> on Amazon (opens in a new tab)</span>
+                </a>
                 <button className="border-2 border-primary-400 text-primary-500 py-4 px-8 rounded-full text-base font-corporate font-medium transition-all duration-300 hover:bg-primary-50 hover:border-primary-500">
                   Learn More
                 </button>
@@ -96,10 +110,10 @@ export const BookPage = () => {
             synopsisAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <div className="max-w-4xl mx-auto">
+          <section aria-labelledby="about-book-heading" className="max-w-4xl mx-auto">
             {/* Clean section header */}
             <div className="text-center mb-16">
-              <h2 className="font-heading text-5xl md:text-6xl font-medium text-text-primary mb-6 leading-tight tracking-tight">
+              <h2 id="about-book-heading" className="font-heading text-5xl md:text-6xl font-medium text-text-primary mb-6 leading-tight tracking-tight">
                 About the Book
               </h2>
               <p className="text-lg text-text-secondary font-light max-w-2xl mx-auto leading-relaxed">
@@ -113,16 +127,14 @@ export const BookPage = () => {
               <div className="prose prose-lg max-w-none">
                 <div className="text-lg text-text-primary leading-relaxed space-y-6 font-light">
                   <p className="text-xl leading-relaxed">
-                    <em>Dancing with Wolves</em> is a leadership guide for a new era, inviting readers—regardless of gender—to embrace the often-overlooked strengths of feminine power. Drawing on Jessie Li’s transformative journey from investment banking to conscious leadership, the book challenges the imbalanced default masculine model of fear and competition, which often leads to burnout. Li’s turning point came when she prioritised collaboration, emotional intelligence, and authentic relationships, witnessing powerful, positive change.
+                    <em>Dancing with Wolves</em> is a leadership guide for a new era, inviting readers—regardless of gender—to embrace the often-overlooked strengths of the feminine side. Drawing on Jessie Li’s transformative journey from engineering and investment banking into conscious leadership, it challenges the default masculine model of fear and competition, often the cause of burnout. Li’s turning point came when she shifted toward feminine leadership, prioritizing collaboration, emotional intelligence and authentic relationships, and witnessed powerful, positive change.
                   </p>
 
-                  <p>Rather than prescribing an “ideal” leadership style, this guide empowers readers to look inward to discover a balanced leadership approach that aligns with their purpose and authenticity. By cultivating their unique style, leaders can drive their organisations to thrive in innovative and transformative ways.</p>
+                  <p>This guide introduces Li’s <em>BALANCE</em> framework, a practical path from building self-awareness to embodying authenticity. Discover the <em>11 Qualities of Feminine Power</em>, such as leading with influence rather than dominance, trusting intuition, and embracing vulnerability as a source of strength. Practical strategies for navigating tough workplace dynamics—like handling disrespect or having your voice overlooked—equip you to respond with resilience and grace.</p>
 
-                  <p>At the heart of the book is Li’s <em>BALANCE</em> framework, a practical path to self-awareness, authenticity, and conscious leadership. Readers will explore the <em>11 Qualities of Feminine Power</em>, such as leading with influence rather than dominance, trusting intuition, and embracing vulnerability as a strength. Practical strategies address challenges like handling disrespect or being overlooked, equipping leaders to respond with resilience and grace.</p>
+                  <p><em>Dancing with Wolves</em> doesn’t reject masculine leadership traits; instead, it offers a blueprint for combining ‘sage’ and ‘warrior’, leveraging decisiveness and structure when needed, while nurturing connection and creativity.</p>
 
-                  <p><em>Dancing with Wolves</em> acknowledges masculine traits as essential and complements them with feminine strengths, balancing decisiveness and structure alongside creativity and connection.</p>
-
-                  <p>Through candid interviews with female leaders across industries, the book shares inspiring stories of overcoming barriers and creating impact by leading authentically. It’s both a guide and an inspiration for leaders who want to lead with purpose, compassion, and courage while driving sustainable growth and meaningful change.</p>
+                  <p>Through candid interviews with female leaders at all levels and across diverse industries, this guide explores how authentic, balanced leadership can reshape company culture and inspire teams. Ultimately, <em>Dancing with Wolves</em> empowers you to thrive at work and lead from your truest self—paving the way for workplaces where every voice matters and compassionate leadership is the norm.</p>
                 </div>
               </div>
             </div>
@@ -153,7 +165,7 @@ export const BookPage = () => {
                 <p className="text-text-secondary leading-relaxed">Real stories from women across industries sharing earned wisdom and authentic voices from navigating wild terrains</p>
               </div>
             </div>
-          </div>
+          </section>
         </div>
 
         {/* Testimonials - Consistent with site design */}
@@ -163,25 +175,21 @@ export const BookPage = () => {
             socialProofAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-heading text-4xl font-medium text-text-primary mb-12 text-center">
+          <section aria-labelledby="book-testimonials-heading" className="max-w-3xl mx-auto">
+            <h2 id="book-testimonials-heading" className="font-heading text-4xl font-medium text-text-primary mb-12 text-center">
               What Leaders Are Saying
             </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white p-8 rounded-2xl border border-primary-200/60 shadow-sm">
-                <p className="text-lg text-text-primary leading-relaxed mb-4 italic">
-                  "Li challenges every assumption about what powerful leadership looks like. A game-changer for any woman in leadership."
+            <figure className="bg-white p-8 md:p-10 rounded-2xl border border-primary-200/60 shadow-sm">
+              <blockquote className="text-lg text-text-primary leading-relaxed mb-6 italic">
+                <p>
+                  “Dancing with Wolves offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”
                 </p>
-                <p className="text-sm font-medium text-primary-500">— Harvard Business Review</p>
-              </div>
-              <div className="bg-white p-8 rounded-2xl border border-primary-200/60 shadow-sm">
-                <p className="text-lg text-text-primary leading-relaxed mb-4 italic">
-                  "A roadmap for authentic leadership that doesn't require you to change who you are—just how you show up."
-                </p>
-                <p className="text-sm font-medium text-primary-500">— Wall Street Journal</p>
-              </div>
-            </div>
-          </div>
+              </blockquote>
+              <figcaption className="text-sm font-medium text-primary-500">
+                — Tamara Lamunière, President of Tatler Group
+              </figcaption>
+            </figure>
+          </section>
         </div>
 
         {/* JOURNAL SECTION */}
