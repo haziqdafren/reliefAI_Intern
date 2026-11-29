@@ -39,8 +39,8 @@ export const BookPage = () => {
                 <BookCover glow className="w-80 max-w-[min(100%,54vh)] rounded-md shadow-2xl ring-1 ring-black/5" />
                 {/* Status Badge */}
                 <div className="mt-8 text-center">
-                  <PreorderLink className="bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-corporate font-medium transition-colors duration-300 hover:bg-primary-600">
-                    <span className="w-2 h-2 bg-white rounded-full animate-pulse" aria-hidden="true"></span>
+                  <PreorderLink className="border border-primary-300 bg-white/70 text-primary-600 px-4 py-2 rounded-full text-sm font-corporate font-medium transition-colors duration-300 hover:border-primary-500 hover:text-primary-600 hover:bg-white">
+                    <span className="w-2 h-2 bg-primary-400 rounded-full" aria-hidden="true"></span>
                     Pre-order Now
                   </PreorderLink>
                 </div>
@@ -167,7 +167,6 @@ export const BookPage = () => {
               What Leaders Are Saying
             </h2>
             <figure className="bg-white p-8 md:p-12 rounded-3xl border border-primary-200 shadow-lg">
-              <div aria-hidden="true" className="w-12 h-1 rounded-full bg-primary-400 mb-8"></div>
               <blockquote className="text-lg md:text-xl text-text-primary leading-relaxed font-light">
                 <p>
                   “<em>Dancing with Wolves</em> offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”

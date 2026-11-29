@@ -65,7 +65,7 @@ export const HeroSection = () => {
 
               {/* Clean CTA with proper spacing */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <PreorderLink className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-5 px-10 sm:px-16 rounded-full text-xl md:text-2xl font-corporate font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-400/50 shadow-xl shadow-primary-400/40 uppercase tracking-wider text-center" />
+                <PreorderLink className="whitespace-nowrap bg-gradient-to-r from-primary-400 to-primary-500 text-white py-5 px-8 sm:px-12 md:px-16 rounded-full text-lg sm:text-xl md:text-2xl font-corporate font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-400/50 shadow-xl shadow-primary-400/40 uppercase tracking-wider text-center" />
               </div>
             </div>
           </div>
