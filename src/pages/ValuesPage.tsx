@@ -69,7 +69,7 @@ export const ValuesPage = () => {
 
               {/* Book Cover Image */}
               <div>
-                <BookCover className="w-64 rounded-lg shadow-lg" />
+                <BookCover className="w-64 max-w-full rounded-md shadow-xl ring-1 ring-black/5" />
               </div>
             </div>
 

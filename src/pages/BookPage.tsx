@@ -3,7 +3,8 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { useNewsletter } from '../contexts/NewsletterContext';
 import { StripeCheckoutButton } from '../components/StripeCheckoutButton';
 import { BookCover } from '../components/BookCover';
-import { BOOK_PREORDER_URL, BOOK_SUBTITLE } from '../data/book';
+import { PreorderLink } from '../components/PreorderLink';
+import { BOOK_SUBTITLE } from '../data/book';
 
 export const BookPage = () => {
   const heroAnimation = useScrollAnimation();
@@ -35,19 +36,13 @@ export const BookPage = () => {
             {/* Clean Book Cover Section (embedded real cover) */}
             <div className="text-center lg:text-left">
               <div className="relative inline-block">
-                <BookCover className="w-80 rounded-2xl shadow-2xl border-4 border-white" />
+                <BookCover glow className="w-80 max-w-[min(100%,54vh)] rounded-md shadow-2xl ring-1 ring-black/5" />
                 {/* Status Badge */}
-                <div className="mt-6 text-center">
-                  <a
-                    href={BOOK_PREORDER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-corporate font-medium transition-colors duration-300 hover:bg-primary-600"
-                  >
+                <div className="mt-8 text-center">
+                  <PreorderLink className="bg-primary-500 text-white px-4 py-2 rounded-full text-sm font-corporate font-medium transition-colors duration-300 hover:bg-primary-600">
                     <span className="w-2 h-2 bg-white rounded-full animate-pulse" aria-hidden="true"></span>
                     Pre-order Now
-                    <span className="sr-only"> on Amazon (opens in a new tab)</span>
-                  </a>
+                  </PreorderLink>
                 </div>
               </div>
             </div>
@@ -86,15 +81,7 @@ export const BookPage = () => {
 
               {/* CTA Buttons - consistent with site */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a
-                  href={BOOK_PREORDER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-8 rounded-full text-base font-corporate font-medium text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 shadow-lg shadow-primary-400/30"
-                >
-                  Pre-order Now
-                  <span className="sr-only"> on Amazon (opens in a new tab)</span>
-                </a>
+                <PreorderLink className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-8 rounded-full text-base font-corporate font-medium text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 shadow-lg shadow-primary-400/30" />
                 <button className="border-2 border-primary-400 text-primary-500 py-4 px-8 rounded-full text-base font-corporate font-medium transition-all duration-300 hover:bg-primary-50 hover:border-primary-500">
                   Learn More
                 </button>
@@ -179,14 +166,15 @@ export const BookPage = () => {
             <h2 id="book-testimonials-heading" className="font-heading text-4xl font-medium text-text-primary mb-12 text-center">
               What Leaders Are Saying
             </h2>
-            <figure className="bg-white p-8 md:p-10 rounded-2xl border border-primary-200/60 shadow-sm">
-              <blockquote className="text-lg text-text-primary leading-relaxed mb-6 italic">
+            <figure className="bg-white p-8 md:p-12 rounded-3xl border border-primary-200 shadow-lg">
+              <div aria-hidden="true" className="w-12 h-1 rounded-full bg-primary-400 mb-8"></div>
+              <blockquote className="text-lg md:text-xl text-text-primary leading-relaxed font-light">
                 <p>
-                  “Dancing with Wolves offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”
+                  “<em>Dancing with Wolves</em> offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”
                 </p>
               </blockquote>
-              <figcaption className="text-sm font-medium text-primary-500">
-                — Tamara Lamunière, President of Tatler Group
+              <figcaption className="mt-8 pt-6 border-t border-primary-200 text-sm md:text-base text-text-secondary">
+                — <span className="font-medium text-text-primary">Tamara Lamunière</span>, President of Tatler Group
               </figcaption>
             </figure>
           </section>
