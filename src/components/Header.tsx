@@ -22,11 +22,12 @@ export const Header = () => {
   ]; // Navigation items - coaching and course are hidden but can be re-enabled
   
   return (
-    <header className={`fixed w-full z-50 backdrop-blur-glass bg-primary-100/90 py-4 md:py-6 transition-all duration-300 ${
-      isHeaderVisible 
-        ? (isNewsletterVisible ? 'top-12 translate-y-0' : 'top-0 translate-y-0') 
-        : 'top-0 -translate-y-full'
-    }`}>
+    <header
+      style={{ top: isHeaderVisible && isNewsletterVisible ? 'var(--banner-height, 3rem)' : 0 }}
+      className={`fixed w-full z-50 backdrop-blur-glass bg-primary-100/90 py-4 md:py-6 transition-all duration-300 ${
+        isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
       <nav className="container mx-auto px-4 md:px-6 flex justify-between items-center max-w-7xl">
         <Link to="/" className="logo font-heading text-xl md:text-2xl font-medium text-text-primary hover:text-primary-400 transition-colors tracking-wide">
           JESSIE LI

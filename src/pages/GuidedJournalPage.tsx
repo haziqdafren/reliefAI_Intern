@@ -1,6 +1,5 @@
 import React from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { useNewsletter } from '../contexts/NewsletterContext';
 import { StripeCheckoutButton } from '../components/StripeCheckoutButton';
 import { useCurrency } from '../contexts/CurrencyContext';
 import { getPriceDisplay } from '../utils/currency';
@@ -8,16 +7,13 @@ import { getPriceDisplay } from '../utils/currency';
 export const GuidedJournalPage = () => {
   const heroAnimation = useScrollAnimation();
   const aboutAnimation = useScrollAnimation();
-  const { isNewsletterVisible } = useNewsletter();
   const { currency } = useCurrency();
 
   // Journal price in USD
   const JOURNAL_PRICE_USD = 25;
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-white via-primary-50/30 to-primary-100/20 relative transition-all duration-300 ${
-      isNewsletterVisible ? 'pt-32' : 'pt-20'
-    }`}>
+    <div className={`min-h-screen bg-gradient-to-br from-white via-primary-50/30 to-primary-100/20 relative transition-all duration-300 page-top`}>
       {/* Clean background elements - consistent with other pages */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-40 -left-40 w-96 h-96 bg-primary-400/3 rounded-full animate-pulse"></div>

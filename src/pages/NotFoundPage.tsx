@@ -1,17 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { useNewsletter } from '../contexts/NewsletterContext';
 
 export const NotFoundPage = () => {
-  const { isNewsletterVisible } = useNewsletter();
   const heroAnimation = useScrollAnimation();
   const linksAnimation = useScrollAnimation();
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-white via-primary-50/30 to-primary-100/20 relative overflow-hidden transition-all duration-300 ${
-      isNewsletterVisible ? 'pt-32' : 'pt-20'
-    }`}>
+    <div className={`min-h-screen bg-gradient-to-br from-white via-primary-50/30 to-primary-100/20 relative overflow-hidden transition-all duration-300 page-top`}>
       {/* Background elements - consistent with other pages */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 -left-40 w-96 h-96 bg-primary-400/3 rounded-full animate-pulse"></div>

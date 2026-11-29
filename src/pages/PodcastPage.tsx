@@ -17,7 +17,7 @@ export const PodcastPage = () => {
   const suggestAnimation = useScrollAnimation();
 
   return (
-    <div className="min-h-screen bg-[#F7F4EF] pt-36 sm:pt-32 pb-20">
+    <div className="min-h-screen bg-[#F7F4EF] page-top pb-20">
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
         {/* Hero */}
         <header

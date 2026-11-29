@@ -1,77 +1,60 @@
 import React from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { useNewsletter } from '../../contexts/NewsletterContext';
 import { BookCover } from '../BookCover';
 import { PreorderLink } from '../PreorderLink';
 import { BOOK_SUBTITLE } from '../../data/book';
 
 export const HeroSection = () => {
-  const photoAnimation = useScrollAnimation();
+  const coverAnimation = useScrollAnimation();
   const titleAnimation = useScrollAnimation();
-  const { isNewsletterVisible } = useNewsletter();
 
   return (
-    <section
-      className={`relative bg-gradient-to-br from-white via-primary-50/30 to-primary-100/20 pb-16 overflow-hidden transition-all duration-300 ${
-        isNewsletterVisible ? 'pt-32' : 'pt-20'
-      }`}
-    >
-      {/* Simple background consistent with other pages */}
+    // Top padding clears the newsletter banner plus the header. The banner
+    // wraps onto extra rows on narrow screens, so its real height is read from
+    // --banner-height rather than assumed.
+    <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/50 via-white to-primary-100/30 pb-20 lg:pb-28 pt-[calc(var(--banner-height,3rem)+6.5rem)] lg:pt-[calc(var(--banner-height,3rem)+8rem)]">
+      {/* Soft background wash, consistent with the rest of the site */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 -left-40 w-96 h-96 bg-primary-400/3 rounded-full animate-pulse"></div>
-        <div className="absolute bottom-32 -right-48 w-80 h-80 bg-primary-500/4 rounded-full animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-primary-300/2 rounded-full animate-pulse delay-500"></div>
+        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-primary-400/5"></div>
+        <div className="absolute -right-48 bottom-10 h-80 w-80 rounded-full bg-primary-500/5"></div>
       </div>
 
-      {/* True edge-to-edge layout - No gaps, no containers */}
-      <div className="w-full relative z-10">
-        <div className="grid lg:grid-cols-2 gap-0 items-center lg:min-h-[50vh]">
-
-          {/* Left - Book cover */}
-          <div className="relative">
-            <div
-              ref={photoAnimation.ref}
-              className={`relative h-full lg:min-h-[50vh] transition-all duration-700 ${
-                photoAnimation.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-              }`}
-            >
-              {/* True proportions, so no lettering is cropped; capped by screen height for landscape phones */}
-              <div className="h-full w-full relative flex items-center justify-center px-6 lg:px-8">
-                <div className="mx-auto lg:mx-0 w-56 sm:w-64 md:w-80 lg:w-full max-w-[min(24rem,54vh)]">
-                  <BookCover glow className="w-full rounded-md shadow-2xl ring-1 ring-black/5" />
-                </div>
-              </div>
+      <div className="container relative z-10 mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-16">
+          {/* Book cover */}
+          <div
+            ref={coverAnimation.ref}
+            className={`flex justify-center lg:justify-end transition-all duration-700 ${
+              coverAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            <div className="w-52 sm:w-60 md:w-72 lg:w-full max-w-[min(24rem,52vh)]">
+              <BookCover glow className="w-full rounded-md shadow-2xl ring-1 ring-black/5" />
             </div>
           </div>
 
-          {/* Right - Text section extending to edge with optimized spacing */}
-          <div className="relative bg-primary-50/30">
-            <div
-              ref={titleAnimation.ref}
-              className={`h-full lg:min-h-[50vh] flex flex-col justify-center px-6 lg:px-8 xl:px-12 py-12 lg:py-16 transition-all duration-700 delay-200 ${
-                titleAnimation.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-              }`}
-            >
-              {/* Main title - Clean and impactful with better vertical spacing */}
-              <h1 className="text-6xl md:text-8xl font-heading font-medium text-text-primary leading-[0.85] mb-8 tracking-tight">
-                DANCING WITH<br />
-                <span className="text-primary-500">WOLVES</span>
-              </h1>
+          {/* Title, subtitle and call to action */}
+          <div
+            ref={titleAnimation.ref}
+            className={`text-center lg:text-left transition-all duration-700 delay-150 ${
+              titleAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium leading-[0.9] tracking-tight text-text-primary">
+              DANCING WITH<br />
+              <span className="text-primary-500">WOLVES</span>
+            </h1>
 
-              {/* Subtitle - Minimalist with generous spacing */}
-              <p className="text-lg md:text-xl lg:text-2xl text-text-secondary font-corporate font-medium max-w-2xl leading-relaxed text-balance mb-12">
-                {BOOK_SUBTITLE}
-              </p>
+            <p className="mx-auto mt-6 max-w-xl text-balance font-corporate text-lg font-medium leading-relaxed text-text-secondary sm:mt-8 md:text-xl lg:mx-0 lg:text-2xl">
+              {BOOK_SUBTITLE}
+            </p>
 
-              {/* Clean CTA with proper spacing */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <PreorderLink className="whitespace-nowrap bg-gradient-to-r from-primary-400 to-primary-500 text-white py-5 px-8 sm:px-12 md:px-16 rounded-full text-lg sm:text-xl md:text-2xl font-corporate font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-400/50 shadow-xl shadow-primary-400/40 uppercase tracking-wider text-center" />
-              </div>
+            <div className="mt-10 flex justify-center sm:mt-12 lg:justify-start">
+              <PreorderLink className="whitespace-nowrap rounded-full bg-gradient-to-r from-primary-400 to-primary-500 px-8 py-5 text-center font-corporate text-lg font-bold uppercase tracking-wider text-white shadow-xl shadow-primary-400/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary-400/50 sm:px-12 sm:text-xl md:px-16 md:text-2xl" />
             </div>
           </div>
         </div>
       </div>
-
     </section>
   );
 };

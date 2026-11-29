@@ -50,7 +50,7 @@ export const BalanceFrameworkPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50/30 via-white to-primary-100/20 relative pt-32 pb-20">
+    <div className="min-h-screen bg-gradient-to-br from-primary-50/30 via-white to-primary-100/20 relative page-top pb-20">
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Hero Section */}
         <div

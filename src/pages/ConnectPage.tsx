@@ -86,7 +86,7 @@ export const ConnectPage = () => {
   };
 
   return (
-    <div className="pt-32 min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 relative overflow-hidden">
+    <div className="page-top min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 relative overflow-hidden">
       {/* Professional background elements - consistent with other pages */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 -left-40 w-96 h-96 bg-primary-400/3 rounded-full animate-pulse"></div>

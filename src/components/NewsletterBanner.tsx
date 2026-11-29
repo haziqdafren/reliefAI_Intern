@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SuccessModal } from './ui/SuccessModal';
 import { ErrorMessage } from './ui/ErrorMessage';
 import { useNewsletter } from '../contexts/NewsletterContext';
@@ -10,6 +10,35 @@ export const NewsletterBanner = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const [emailError, setEmailError] = useState('');
   const { isNewsletterVisible, setNewsletterVisible } = useNewsletter();
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  // The banner wraps onto extra rows on narrow screens, so its height is not
+  // fixed. Publish the real height as --banner-height; the header sits below
+  // it and pages pad past it, instead of guessing at one value.
+  useEffect(() => {
+    const root = document.documentElement;
+
+    if (!isNewsletterVisible) {
+      root.style.setProperty('--banner-height', '0px');
+      return;
+    }
+
+    const publish = () => {
+      const height = bannerRef.current?.offsetHeight ?? 0;
+      root.style.setProperty('--banner-height', `${height}px`);
+    };
+
+    publish();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', publish);
+      return () => window.removeEventListener('resize', publish);
+    }
+
+    const observer = new ResizeObserver(publish);
+    if (bannerRef.current) observer.observe(bannerRef.current);
+    return () => observer.disconnect();
+  }, [isNewsletterVisible]);
 
   const validateEmail = (email: string) => {
     // More comprehensive email validation
@@ -104,7 +133,7 @@ export const NewsletterBanner = () => {
     <>
       {/* Newsletter Banner */}
       {isNewsletterVisible && (
-        <div className="bg-text-primary text-white py-2 px-4 z-[60] fixed top-0 left-0 right-0 border-b border-primary-200/20">
+        <div ref={bannerRef} className="bg-text-primary text-white py-2 px-4 z-[60] fixed top-0 left-0 right-0 border-b border-primary-200/20">
           <div className="container mx-auto flex items-center justify-center max-w-6xl">
             {/* Simplified newsletter content */}
             <div className="flex items-center gap-4 flex-wrap justify-center">

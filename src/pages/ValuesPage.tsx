@@ -42,7 +42,7 @@ export const ValuesPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F4EF] relative pt-32 pb-20">
+    <div className="min-h-screen bg-[#F7F4EF] relative page-top pb-20">
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Header Section - Two Column Layout like Brené */}
         <div

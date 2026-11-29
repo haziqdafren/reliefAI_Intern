@@ -17,6 +17,19 @@
   }
 }
 
+/* Clears the fixed newsletter banner and header so page content always starts
+   below them. The banner wraps onto extra rows on narrow screens, so its real
+   height is published as --banner-height; it is 0 once the banner is closed. */
+.page-top {
+  padding-top: calc(var(--banner-height, 3rem) + 6.5rem);
+}
+
+@media (min-width: 1024px) {
+  .page-top {
+    padding-top: calc(var(--banner-height, 3rem) + 8rem);
+  }
+}
+
 /* Prevent horizontal overflow on small screens */
 html, body, #root {
   overflow-x: hidden;
