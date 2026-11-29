@@ -12,34 +12,13 @@
 
 const { fetchFeedWithRetry } = require('./_fetchFeed');
 const { trimDescription } = require('./_trimDescription');
+const { EPISODE_RESOURCES } = require('./_episodeResources');
 
 const CHANNEL_ID = process.env.PODCAST_YOUTUBE_CHANNEL_ID || 'UClg8e8IZ9OnHOaao-zOPrXA';
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 
 /** How long a response stays fresh at the CDN edge. */
 const CACHE_SECONDS = 3600;
-
-/**
- * Curated downloads, keyed by YouTube video ID. The feed cannot supply these:
- * they appear as prose inside the description, so a new episode's resources
- * need an entry here.
- */
-const EPISODE_RESOURCES = {
-  sUf9V88CnsI: [
-    {
-      label: 'Are You a Perfectionist — self-check quiz',
-      url: 'https://bit.ly/4h7DOSj',
-      meta: 'PDF',
-    },
-  ],
-  FUu1wLMKkGs: [
-    {
-      label: 'Identify Your Core Intrinsic Values exercise',
-      url: 'https://therethin.kit.com/67f53a9b69',
-      meta: 'Free download',
-    },
-  ],
-};
 
 const XML_ENTITIES = {
   '&amp;': '&',
