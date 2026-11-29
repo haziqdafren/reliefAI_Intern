@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { ChannelLinks } from '../components/podcast/ChannelLinks';
 import { EpisodeRow } from '../components/podcast/EpisodeRow';
@@ -10,8 +10,14 @@ import {
   PODCAST_CADENCE,
 } from '../data/podcast';
 
+/** Episodes revealed at a time, so the list stays scannable as the show grows. */
+const PAGE_SIZE = 5;
+
 export const PodcastPage = () => {
   const episodes = useEpisodes();
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const visible = episodes.slice(0, shown);
+  const left = episodes.length - visible.length;
   const heroAnimation = useScrollAnimation();
   const episodesAnimation = useScrollAnimation();
   const suggestAnimation = useScrollAnimation();
@@ -68,9 +74,28 @@ export const PodcastPage = () => {
 
           {episodes.length > 0 ? (
             <div>
-              {episodes.map((episode) => (
+              {visible.map((episode) => (
                 <EpisodeRow key={episode.youtubeId || episode.number} episode={episode} />
               ))}
+
+              <div className="mt-12 flex flex-col items-center gap-4">
+                {/* Announced politely so a screen reader hears the count change. */}
+                <p className="font-corporate text-sm text-text-secondary" aria-live="polite">
+                  {left > 0
+                    ? `Showing ${visible.length} of ${episodes.length} episodes`
+                    : `Showing all ${episodes.length} episodes`}
+                </p>
+
+                {left > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShown((count) => count + PAGE_SIZE)}
+                    className="min-h-[44px] rounded-full border-2 border-text-primary px-8 py-3 font-corporate text-sm font-medium text-text-primary transition-colors duration-300 hover:bg-text-primary hover:text-[#F7F4EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-2"
+                  >
+                    Show {Math.min(PAGE_SIZE, left)} more
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <p className="py-12 font-corporate text-text-secondary">
