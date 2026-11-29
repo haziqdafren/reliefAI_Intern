@@ -110,3 +110,39 @@ describe('Values page', () => {
     expect(document.querySelector('img[src="/cover-softcover.png"]')).toBeNull();
   });
 });
+
+describe('Site layout and content guarantees', () => {
+  test('every page clears the banner with the shared spacing class', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const dir = path.join(__dirname, 'pages');
+    const offenders = fs
+      .readdirSync(dir)
+      .filter((f: string) => f.endsWith('.tsx'))
+      .filter((f: string) => /\bpt-32\b|\bpt-20\b/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
+
+    expect(offenders).toEqual([]);
+  });
+
+  test('the bundled episode list carries the whole back catalogue', () => {
+    const { PODCAST_EPISODES } = require('./data/podcast');
+
+    expect(PODCAST_EPISODES.length).toBeGreaterThanOrEqual(14);
+    // Newest first, numbered so EP 01 stays EP 01 as the show grows.
+    expect(PODCAST_EPISODES[0].number).toBe(PODCAST_EPISODES.length);
+    expect(PODCAST_EPISODES[PODCAST_EPISODES.length - 1].number).toBe(1);
+    const dates = PODCAST_EPISODES.map((e: { date: string }) => e.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
+  });
+
+  test('bundled descriptions drop chapter lists and social blocks', () => {
+    const { PODCAST_EPISODES } = require('./data/podcast');
+
+    PODCAST_EPISODES.forEach((episode: { description: string; title: string }) => {
+      expect(episode.description).not.toMatch(/^\s*\d{1,2}:\d{2}/m);
+      expect(episode.description).not.toMatch(/Follow .*:\s*$/m);
+      expect(episode.description).not.toMatch(/Get to know us/i);
+      expect(episode.description.length).toBeGreaterThan(50);
+    });
+  });
+});

@@ -7,7 +7,7 @@ export const CoachingPage = () => {
   const storiesAnimation = useScrollAnimation();
   
   return (
-    <div className="pt-20 min-h-screen bg-gradient-to-b from-white via-primary-50/20 to-white">
+    <div className="page-top min-h-screen bg-gradient-to-b from-white via-primary-50/20 to-white">
       {/* Clean, minimal background */}
       <div className="absolute inset-0 overflow-hidden opacity-10">
         <div className="absolute top-40 right-20 w-2 h-32 bg-primary-400/20 rounded-full transform rotate-12"></div>
