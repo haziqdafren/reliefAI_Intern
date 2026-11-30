@@ -54,26 +54,11 @@ export const BookPage = () => {
                 </p>
               </div>
 
-              {/* Author & Credibility - consistent styling */}
-              <div className="bg-gradient-to-r from-primary-50 to-primary-100/30 p-6 rounded-2xl border border-primary-200/50">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <p className="text-xl font-heading font-medium text-text-primary">By Jessie Li</p>
-                    <p className="text-sm text-text-secondary">Leadership Coach • TEDx Speaker • Fortune 500 Executive</p>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-heading font-medium text-primary-500">#1</div>
-                    <div className="text-xs text-text-secondary uppercase tracking-wide">Leadership</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 text-sm text-text-secondary">
-                  <span>4.8⭐ Rating</span>
-                  <span>•</span>
-                  <span>50K+ Pre-Orders</span>
-                  <span>•</span>
-                  <span>Harvard Review Featured</span>
-                </div>
-              </div>
+              {/* By-line. The ratings and pre-order counts that used to sit here
+                  were template placeholders, not real figures, so they are gone. */}
+              <p className="font-corporate text-base text-text-secondary">
+                By <span className="font-medium text-text-primary">Jessie Li</span>
+              </p>
 
               {/* CTA Buttons - consistent with site */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">

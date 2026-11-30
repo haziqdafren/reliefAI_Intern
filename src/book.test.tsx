@@ -146,3 +146,19 @@ describe('Site layout and content guarantees', () => {
     });
   });
 });
+
+describe('Book page claims', () => {
+  test('carries no unverified ratings, pre-order counts or rankings', () => {
+    renderPage(<BookPage />);
+    const page = document.body;
+
+    expect(page).not.toHaveTextContent(/4\.8/);
+    expect(page).not.toHaveTextContent(/50K\+/i);
+    expect(page).not.toHaveTextContent(/pre-orders/i);
+    expect(page).not.toHaveTextContent(/Harvard Review Featured/i);
+    expect(page).not.toHaveTextContent(/TEDx Speaker/i);
+    expect(page).not.toHaveTextContent(/Fortune 500/i);
+    // The by-line itself stays.
+    expect(screen.getAllByText(/Jessie Li/).length).toBeGreaterThan(0);
+  });
+});
