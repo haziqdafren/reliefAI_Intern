@@ -8,8 +8,8 @@
 
 export const BOOK_SUBTITLE = 'How to Lead Authentically and Thrive in a World Built for Men';
 
-/** Amazon Australia listing (ISBN 9789815368727), supplied by Jessie. */
-export const BOOK_PREORDER_URL = 'https://www.amazon.com.au/dp/9815368729';
+/** Bookazine (Hong Kong) pre-order listing, supplied by Jessie. */
+export const BOOK_PREORDER_URL = 'https://bookazine.com.hk/products/dancing-with-wolves';
 
 export const BOOK_COVER = {
   src: '/book-cover.jpg',

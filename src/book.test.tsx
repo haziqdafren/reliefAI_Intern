@@ -9,7 +9,7 @@ import { ValuesPage } from './pages/ValuesPage';
 // The Book page's journal section imports Stripe; keep the test offline.
 jest.mock('@stripe/stripe-js', () => ({ loadStripe: () => Promise.resolve(null) }));
 
-const AMAZON_URL = 'https://www.amazon.com.au/dp/9815368729';
+const PREORDER_URL = 'https://bookazine.com.hk/products/dancing-with-wolves';
 const SUBTITLE = 'How to Lead Authentically and Thrive in a World Built for Men';
 
 // Jessie's copy, verbatim except that hyphens used as dashes are proper em dashes
@@ -34,7 +34,7 @@ const renderPage = (ui: React.ReactElement) =>
 const coverImages = () => screen.getAllByRole('img', { name: /dancing with wolves.*book cover/i });
 
 const expectPreorderLink = (link: HTMLElement) => {
-  expect(link).toHaveAttribute('href', AMAZON_URL);
+  expect(link).toHaveAttribute('href', PREORDER_URL);
   expect(link).toHaveAttribute('target', '_blank');
   expect(link.getAttribute('rel')).toMatch(/noopener/);
 };
@@ -52,7 +52,7 @@ describe('Home page hero', () => {
     expect(screen.getByText(SUBTITLE)).toBeInTheDocument();
   });
 
-  test('replaces "Coming Soon" with a Pre-order Now link to Amazon', () => {
+  test('replaces "Coming Soon" with a Pre-order Now link to Bookazine', () => {
     renderPage(<HeroSection />);
 
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();

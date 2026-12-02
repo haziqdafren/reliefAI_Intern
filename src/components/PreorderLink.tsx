@@ -30,6 +30,6 @@ export const PreorderLink = ({ className = '', children = 'Pre-order Now' }: Pre
     >
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
-    <span className="sr-only"> on Amazon (opens in a new tab)</span>
+    <span className="sr-only"> at Bookazine (opens in a new tab)</span>
   </a>
 );
