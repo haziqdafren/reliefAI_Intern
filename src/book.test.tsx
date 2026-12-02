@@ -77,6 +77,19 @@ describe('Book page', () => {
     links.forEach(expectPreorderLink);
   });
 
+  test('Learn More scrolls down to About the Book', () => {
+    renderPage(<BookPage />);
+    const about = screen.getByRole('region', { name: /about the book/i });
+    const scrollIntoView = jest.fn();
+    about.scrollIntoView = scrollIntoView;
+
+    const learnMore = screen.getByRole('link', { name: /learn more/i });
+    expect(learnMore).toHaveAttribute('href', `#${about.id}`);
+
+    learnMore.click();
+    expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
+  });
+
   test('has the new About the Book text, word for word, with proper dashes', () => {
     renderPage(<BookPage />);
     const about = screen.getByRole('region', { name: /about the book/i });

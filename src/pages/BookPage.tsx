@@ -5,6 +5,17 @@ import { BookCover } from '../components/BookCover';
 import { PreorderLink } from '../components/PreorderLink';
 import { BOOK_SUBTITLE } from '../data/book';
 
+const ABOUT_SECTION_ID = 'about-the-book';
+
+/** Smooth-scrolls to About the Book, or jumps there for people who prefer reduced motion. */
+const scrollToAbout = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const section = document.getElementById(ABOUT_SECTION_ID);
+  if (!section) return;
+  event.preventDefault();
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+};
+
 export const BookPage = () => {
   const heroAnimation = useScrollAnimation();
   const synopsisAnimation = useScrollAnimation();
@@ -63,9 +74,13 @@ export const BookPage = () => {
               {/* CTA Buttons - consistent with site */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <PreorderLink className="bg-gradient-to-r from-primary-400 to-primary-500 text-white py-4 px-8 rounded-full text-base font-corporate font-medium text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1 shadow-lg shadow-primary-400/30" />
-                <button className="border-2 border-primary-400 text-primary-500 py-4 px-8 rounded-full text-base font-corporate font-medium transition-all duration-300 hover:bg-primary-50 hover:border-primary-500">
+                <a
+                  href={`#${ABOUT_SECTION_ID}`}
+                  onClick={scrollToAbout}
+                  className="border-2 border-primary-400 text-primary-500 py-4 px-8 rounded-full text-base font-corporate font-medium text-center transition-all duration-300 hover:bg-primary-50 hover:border-primary-500"
+                >
                   Learn More
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -78,7 +93,7 @@ export const BookPage = () => {
             synopsisAnimation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <section aria-labelledby="about-book-heading" className="max-w-4xl mx-auto">
+          <section id={ABOUT_SECTION_ID} aria-labelledby="about-book-heading" className="max-w-4xl mx-auto scroll-mt-40">
             {/* Clean section header */}
             <div className="text-center mb-16">
               <h2 id="about-book-heading" className="font-heading text-5xl md:text-6xl font-medium text-text-primary mb-6 leading-tight tracking-tight">
