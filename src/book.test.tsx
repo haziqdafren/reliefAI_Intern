@@ -21,6 +21,9 @@ const ABOUT_PARAGRAPHS = [
   'Through candid interviews with female leaders at all levels and across diverse industries, this guide explores how authentic, balanced leadership can reshape company culture and inspire teams. Ultimately, Dancing with Wolves empowers you to thrive at work and lead from your truest self—paving the way for workplaces where every voice matters and compassionate leadership is the norm.',
 ];
 
+const TASH_QUOTE =
+  '“This book is divinely timed; More people are seeing that the unbalanced masculine – not just in the workplace but in the world in general – is not necessarily what the world needs right now. Jessie’s ability to help us consider how to rebalance how we operate as women in the business world is needed to bring about some changes to the state of business that has been sorely needed for decades.”';
+
 const QUOTE =
   '“Dancing with Wolves offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”';
 
@@ -103,14 +106,18 @@ describe('Book page', () => {
     expect(paragraphs).toEqual(ABOUT_PARAGRAPHS);
   });
 
-  test('shows exactly one testimonial, from Tamara Lamunière', () => {
+  test('shows two testimonials side by side: Tamara Lamunière, then Tash Jefferies', () => {
     renderPage(<BookPage />);
     const section = screen.getByRole('region', { name: /what leaders are saying/i });
     const quotes = within(section).getAllByRole('figure');
 
-    expect(quotes).toHaveLength(1);
+    expect(quotes).toHaveLength(2);
     expect(within(quotes[0]).getByRole('blockquote')).toHaveTextContent(QUOTE, { normalizeWhitespace: true });
     expect(quotes[0]).toHaveTextContent('— Tamara Lamunière, President of Tatler Group');
+    expect(within(quotes[1]).getByRole('blockquote')).toHaveTextContent(TASH_QUOTE, { normalizeWhitespace: true });
+    expect(quotes[1]).toHaveTextContent(
+      '— Tash (Natashia) Jefferies, 5x Founder, 2x TEDx Speaker, 2x Best-Selling Sales Author, Past Resident Mentor for 500 Global',
+    );
     expect(section).not.toHaveTextContent(/Wall Street Journal/);
   });
 });
@@ -163,7 +170,10 @@ describe('Site layout and content guarantees', () => {
 describe('Book page claims', () => {
   test('carries no unverified ratings, pre-order counts or rankings', () => {
     renderPage(<BookPage />);
-    const page = document.body;
+    // Endorsers' own credentials (e.g. "2x TEDx Speaker") are attributed quotes,
+    // so the check covers everything except the endorsements section.
+    const page = document.body.cloneNode(true) as HTMLElement;
+    page.querySelector('[aria-labelledby="book-testimonials-heading"]')?.remove();
 
     expect(page).not.toHaveTextContent(/4\.8/);
     expect(page).not.toHaveTextContent(/50K\+/i);
