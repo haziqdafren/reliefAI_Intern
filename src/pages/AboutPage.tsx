@@ -130,7 +130,7 @@ export const AboutPage = () => {
         >
           {/* Header */}
           <div className="text-center mb-12">
-            <p className="font-corporate text-3xl md:text-4xl font-normal uppercase" style={{ color: '#e86975' }}>EMPOWERING THE NEXT GENERATION</p>
+            <p className="font-corporate text-3xl md:text-4xl font-normal uppercase text-text-primary">EMPOWERING THE NEXT GENERATION</p>
           </div>
 
           {/* Combined charity and support section - fully responsive */}
@@ -141,7 +141,7 @@ export const AboutPage = () => {
                 Inspiring Girls Australia connects girls with real women role models across industries—expanding what they believe is possible and strengthening their confidence. I partner with the organization through mentoring and speaking to help build a pipeline of authentic, purpose-driven leaders.
               </p>
               <div className="bg-primary-50 border-l-4 p-4 sm:p-6 rounded-r-lg mb-6 sm:mb-8" style={{ borderLeftColor: '#e86975' }}>
-                <p className="text-sm sm:text-base md:text-lg font-medium leading-relaxed" style={{ color: '#e86975' }}>
+                <p className="text-sm sm:text-base md:text-lg font-medium leading-relaxed text-text-primary">
                   Fifty percent of the net profit from book royalties will be donated to Inspiring Girls Australia, supporting programs that connect young women with inspiring female role models and help them dream bigger.
                 </p>
               </div>
