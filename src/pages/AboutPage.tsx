@@ -130,7 +130,7 @@ export const AboutPage = () => {
         >
           {/* Header */}
           <div className="text-center mb-12">
-            <p className="font-corporate text-3xl md:text-4xl font-normal uppercase text-text-primary">EMPOWERING THE NEXT GENERATION</p>
+            <p className="font-corporate text-3xl md:text-4xl font-normal uppercase text-primary-600">EMPOWERING THE NEXT GENERATION</p>
           </div>
 
           {/* Combined charity and support section - fully responsive */}
