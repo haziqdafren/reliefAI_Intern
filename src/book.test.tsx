@@ -113,10 +113,13 @@ describe('Book page', () => {
 
     expect(quotes).toHaveLength(2);
     expect(within(quotes[0]).getByRole('blockquote')).toHaveTextContent(QUOTE, { normalizeWhitespace: true });
-    expect(quotes[0]).toHaveTextContent('— Tamara Lamunière, President of Tatler Group');
+    const [tamara, tash] = quotes.map((q) => q.querySelector('figcaption')!);
+    expect(within(tamara).getByText('— Tamara Lamunière')).toBeInTheDocument();
+    expect(tamara).toHaveTextContent('President of Tatler Group');
     expect(within(quotes[1]).getByRole('blockquote')).toHaveTextContent(TASH_QUOTE, { normalizeWhitespace: true });
-    expect(quotes[1]).toHaveTextContent(
-      '— Tash (Natashia) Jefferies, 5x Founder, 2x TEDx Speaker, 2x Best-Selling Sales Author, Past Resident Mentor for 500 Global',
+    expect(within(tash).getByText('— Tash (Natashia) Jefferies')).toBeInTheDocument();
+    expect(tash).toHaveTextContent(
+      '5x Founder, 2x TEDx Speaker, 2x Best-Selling Sales Author, Past Resident Mentor for 500 Global',
     );
     expect(section).not.toHaveTextContent(/Wall Street Journal/);
   });

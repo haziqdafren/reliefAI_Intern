@@ -162,25 +162,34 @@ export const BookPage = () => {
             <h2 id="book-testimonials-heading" className="font-heading text-4xl font-medium text-text-primary mb-12 text-center">
               What Leaders Are Saying
             </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              <figure className="flex flex-col bg-white p-8 md:p-10 rounded-3xl border border-primary-200 shadow-lg">
-                <blockquote className="flex-1 text-base md:text-lg text-text-primary leading-relaxed font-light">
+            {/* The cards share rows (subgrid), so both dividers sit at the same height. */}
+            <div className="grid md:grid-cols-2 gap-x-8 gap-y-8 md:gap-y-0">
+              <figure className="grid grid-rows-subgrid row-span-2 gap-0 bg-white p-8 md:p-10 rounded-3xl border border-primary-200 shadow-lg">
+                <blockquote className="flex items-center text-base md:text-lg text-text-primary leading-relaxed font-light text-pretty">
                   <p>
                     “<em>Dancing with Wolves</em> offers a clear, practical vision for modern leadership, with insights that will resonate with corporate leaders and entrepreneurs alike. Jessie Li’s BALANCE framework starts with self-awareness and brings together strengths too often treated as opposites—from decisiveness and drive to empathy and intuition. This speaks to the demands of leadership today: drawing on a broader range of qualities rather than conforming to a single ideal. Both practical and inspirational, the book invites readers to question familiar habits, recognise their blind spots and become more thoughtful, adaptable leaders.”
                   </p>
                 </blockquote>
                 <figcaption className="mt-8 pt-6 border-t border-primary-200 text-sm md:text-base text-text-secondary">
-                  — <span className="font-medium text-text-primary">Tamara Lamunière</span>, President of Tatler Group
+                  <span className="block font-medium text-text-primary">— Tamara Lamunière</span>
+                  <span className="block mt-1">President of Tatler Group</span>
                 </figcaption>
               </figure>
-              <figure className="flex flex-col bg-white p-8 md:p-10 rounded-3xl border border-primary-200 shadow-lg">
-                <blockquote className="flex-1 text-base md:text-lg text-text-primary leading-relaxed font-light">
+              <figure className="grid grid-rows-subgrid row-span-2 gap-0 bg-white p-8 md:p-10 rounded-3xl border border-primary-200 shadow-lg">
+                <blockquote className="flex items-center text-base md:text-lg text-text-primary leading-relaxed font-light text-pretty">
                   <p>
                     “This book is divinely timed; More people are seeing that the unbalanced masculine – not just in the workplace but in the world in general – is not necessarily what the world needs right now. Jessie’s ability to help us consider how to rebalance how we operate as women in the business world is needed to bring about some changes to the state of business that has been sorely needed for decades.”
                   </p>
                 </blockquote>
                 <figcaption className="mt-8 pt-6 border-t border-primary-200 text-sm md:text-base text-text-secondary">
-                  — <span className="font-medium text-text-primary">Tash (Natashia) Jefferies</span>, 5x Founder, 2x TEDx Speaker, 2x Best-Selling Sales Author, Past Resident Mentor for 500 Global
+                  <span className="block font-medium text-text-primary">— Tash (Natashia) Jefferies</span>
+                  {/* Each credential stays on one line, so breaks fall between them. */}
+                  <span className="block mt-1">
+                    <span className="whitespace-nowrap">5x Founder,</span>{' '}
+                    <span className="whitespace-nowrap">2x TEDx Speaker,</span>{' '}
+                    <span className="whitespace-nowrap">2x Best-Selling Sales Author,</span>{' '}
+                    <span className="whitespace-nowrap">Past Resident Mentor for 500 Global</span>
+                  </span>
                 </figcaption>
               </figure>
             </div>
